@@ -150,6 +150,21 @@ func main() {
 		log.Fatalf("failed to assign position to bob: %v", err)
 	}
 
+	// charlie holds Regional Manager (parent of both regions)
+	charlie, err := appClient.User.Create().
+		SetLoginName("charlie").
+		SetDisplayName("Charlie Regional").
+		Save(ctx)
+	if err != nil {
+		log.Fatalf("failed to create user charlie: %v", err)
+	}
+	_, err = appClient.User.UpdateOneID(charlie.ID).
+		AddPositions(regionalMgr).
+		Save(ctx)
+	if err != nil {
+		log.Fatalf("failed to assign position to charlie: %v", err)
+	}
+
 	// -----------------------------------------------------------------------
 	// 7. Seed accounts (records owned by a position)
 	// -----------------------------------------------------------------------
@@ -209,6 +224,12 @@ func main() {
 	}
 	fmt.Printf("alice can read admin.console: %v (expected: false)\n", ok)
 
+	ok, err = e.Enforce(charlie.LoginName, accountView.Path, "read")
+	if err != nil {
+		log.Fatalf("enforce error: %v", err)
+	}
+	fmt.Printf("charlie can read account.view (no responsibility): %v (expected: false)\n", ok)
+
 	// -----------------------------------------------------------------------
 	// 10. Position layer (ent): which records can this user see in a view?
 	// -----------------------------------------------------------------------
@@ -233,6 +254,16 @@ func main() {
 		fmt.Printf("  - %s (%s)\n", acc.Name, acc.AccountNumber)
 	}
 	// Expected: only Globex (owned by South Region Rep, which bob holds)
+
+	charlieVisible, err := visibleAccounts(ctx, appClient, charlie.ID)
+	if err != nil {
+		log.Fatalf("failed to get visible accounts: %v", err)
+	}
+	fmt.Printf("charlie can see %d account(s):\n", len(charlieVisible))
+	for _, acc := range charlieVisible {
+		fmt.Printf("  - %s (%s)\n", acc.Name, acc.AccountNumber)
+	}
+	// Expected: both Acme Corp and Globex (Regional Manager is parent of both regions)
 
 	// -----------------------------------------------------------------------
 	// 11. Policy CRUD via casbin-ent-adapter

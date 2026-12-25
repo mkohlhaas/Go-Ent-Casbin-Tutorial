@@ -140,3 +140,30 @@ func TestAccountOwnerPosition(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, "North Region Rep", owner.Name)
 }
+
+func TestRegionalManagerSeesAllAccounts(t *testing.T) {
+	ctx := context.Background()
+	client := newClient(t, ctx)
+
+	north, south, mgr := seedPositions(t, ctx, client)
+	_, _ = seedAccounts(t, ctx, client, north, south)
+
+	// charlie holds Regional Manager, parent of North and South
+	charlie, err := client.User.Create().SetLoginName("charlie").Save(ctx)
+	require.NoError(t, err)
+	_, err = client.User.UpdateOneID(charlie.ID).AddPositions(mgr).Save(ctx)
+	require.NoError(t, err)
+
+	// Position-based visibility: charlie sees both accounts
+	visible, err := visibleAccounts(ctx, client, charlie.ID)
+	require.NoError(t, err)
+	require.Len(t, visible, 2)
+	names := []string{visible[0].Name, visible[1].Name}
+	require.ElementsMatch(t, []string{"Acme Corp", "Globex"}, names)
+
+	// Verify the many-to-many edge works both directions: Position -> Users
+	users, err := mgr.QueryUsers().All(ctx)
+	require.NoError(t, err)
+	require.Len(t, users, 1)
+	require.Equal(t, "charlie", users[0].LoginName)
+}
