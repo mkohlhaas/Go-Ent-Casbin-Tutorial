@@ -25,3 +25,45 @@
 # Go workspace file
 go.work
 
+# Generated ent code (run `make gen` to regenerate)
+# Hand-written: ent/generate.go and ent/schema/*.go
+ent/account/
+ent/account_create.go
+ent/account_delete.go
+ent/account.go
+ent/account_query.go
+ent/account_update.go
+ent/account/where.go
+ent/client.go
+ent/ent.go
+ent/enttest/
+ent/hook/hook.go
+ent/migrate/
+ent/mutation.go
+ent/position_create.go
+ent/position_delete.go
+ent/position.go
+ent/position/
+ent/position_query.go
+ent/position_update.go
+ent/predicate/predicate.go
+ent/runtime.go
+ent/runtime/
+ent/tx.go
+ent/user_create.go
+ent/user_delete.go
+ent/user.go
+ent/user_query.go
+ent/user_update.go
+ent/user/
+ent/view_create.go
+ent/view_delete.go
+ent/view.go
+ent/view_query.go
+ent/view_update.go
+ent/view/
+
+# Tutorial runtime artifacts
+tutorial.db
+test_tutorial.db
+
