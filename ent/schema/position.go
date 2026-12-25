@@ -36,5 +36,7 @@ func (Position) Edges() []ent.Edge {
 			Unique().
 			Field("parent_id"),
 		edge.To("accounts", Account.Type),
+		edge.From("users", User.Type).
+			Ref("positions"),
 	}
 }
