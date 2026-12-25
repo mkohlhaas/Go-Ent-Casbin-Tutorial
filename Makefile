@@ -1,7 +1,6 @@
 .PHONY: all gen-a gen-b build-a build-b run-a run-b test-a test-b clean-a clean-b tidy
 
 GO      ?= go
-ENTC    ?= entc
 
 all: build-a build-b
 

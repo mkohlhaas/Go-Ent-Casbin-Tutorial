@@ -60,7 +60,7 @@ app-client/
 ## Prerequisites
 
 - Go 1.27
-- For `make gen` (regenerating ent code): entc v0.14.6 does not work under Go 1.27+. The Makefile automatically falls back to `go1.26.11` if it is installed at `~/go/bin/go1.26.11`. Otherwise ensure an `entc` binary is on your `PATH`.
+- For `make gen` (regenerating ent code): ensure `entc` is installed (`go install entgo.io/ent/cmd/entc@v0.14.6`).
 
 ---
 

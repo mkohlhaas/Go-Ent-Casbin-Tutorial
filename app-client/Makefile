@@ -1,25 +1,18 @@
 .PHONY: all gen build run test clean tidy
 
-GO      ?= go
-ENTC    ?= entc
+GO ?= go
+
 ENT_DIR := ent
-SCHEMA  := $(ENT_DIR)/schema
 
 all: build
 
 # Generate ent code from the schema definitions.
-# Note: entc v0.14.6 does not work under Go 1.27+
-# ("package context without types"). Temporarily downgrade go.mod to 1.26
-# and use the go1.26.11 toolchain if available; otherwise fall back to the
-# system `entc` binary.
+# Uses `go generate` so entc is compiled with the current Go version.
+# After generation, strip the `// +build tools` tag from runtime.go so
+# field validators are initialized in normal builds.
 gen:
-	@if [ -x "$(HOME)/go/bin/go1.26.11" ]; then \
-		$(GO) mod edit -go=1.26.11 && \
-		GOTOOLCHAIN=local $(HOME)/go/bin/go1.26.11 run entgo.io/ent/cmd/entc@v0.14.6 generate ./$(SCHEMA) && \
-		$(GO) mod edit -go=1.27; \
-	else \
-		$(ENTC) generate ./$(SCHEMA); \
-	fi
+	$(GO) generate ./$(ENT_DIR)/
+	@sed -i '/^\/\/ +build tools/d' $(ENT_DIR)/runtime.go
 
 # Build the tutorial binary.
 build:
