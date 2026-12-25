@@ -10,9 +10,9 @@ import (
 	entadapter "github.com/casbin/ent-adapter"
 	_ "github.com/mattn/go-sqlite3"
 
-	"go-ent-casbin-tutorial/ent"
-	"go-ent-casbin-tutorial/ent/account"
-	"go-ent-casbin-tutorial/ent/user"
+	"go-ent-casbin-tutorial/adapter-client/ent"
+	"go-ent-casbin-tutorial/adapter-client/ent/account"
+	"go-ent-casbin-tutorial/adapter-client/ent/user"
 )
 
 func main() {

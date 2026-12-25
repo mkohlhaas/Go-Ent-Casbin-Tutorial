@@ -7,8 +7,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"go-ent-casbin-tutorial/ent"
-	"go-ent-casbin-tutorial/ent/user"
+	"go-ent-casbin-tutorial/adapter-client/ent"
+	"go-ent-casbin-tutorial/adapter-client/ent/user"
 )
 
 func newClient(t *testing.T, ctx context.Context) *ent.Client {
